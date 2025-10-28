@@ -1,0 +1,13 @@
+{
+  "name": "frontend-quiz-app",
+  "version": "1.0.0",
+  "description": "Frontend Mentor Frontend Quiz app challenge",
+  "type": "module",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "codepalacios",
+  "license": "",
+  "packageManager": "pnpm@10.17.0"
+}
