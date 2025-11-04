@@ -8,12 +8,12 @@ export const getAllQuizzes = async () => {
 export const getQuizById = async (quizId) => {
   const quiz = await prisma.quiz.findUnique({
     where: {
-      id: parseInt(quizId),
+      id: quizId,
     },
     include: {
       questions: true,
     },
   });
-  
+
   return quiz;
 };
