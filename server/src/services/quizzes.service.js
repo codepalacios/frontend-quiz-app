@@ -14,10 +14,6 @@ export const getQuizById = async (quizId) => {
       questions: true,
     },
   });
-
-  if (!quiz) {
-    return null;
-  }
-
+  
   return quiz;
 };
