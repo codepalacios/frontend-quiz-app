@@ -1,4 +1,9 @@
-minimumReleaseAge: 1440 # 24 horas
-
 packages:
-  - 'server'
+  - server
+
+minimumReleaseAge: 1440
+
+onlyBuiltDependencies:
+  - '@prisma/client'
+  - '@prisma/engines'
+  - prisma
