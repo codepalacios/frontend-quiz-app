@@ -1,0 +1,38 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+// Quiz topic template
+model Quiz {
+  id    Int    @id @default(autoincrement())
+  title String @unique
+
+  // Relationship with the questions
+  questions Question[]
+
+  @@map("quizzes")
+}
+
+// Model for the questions
+model Question {
+  id       Int    @id @default(autoincrement())
+  question String
+  options  Json // We will store the 4 options as a JSON array
+  answer   String
+  order    Int    @default(0) // To maintain the order of the questions
+
+  // Relationship with the quiz
+  quizId Int
+  quiz   Quiz @relation(fields: [quizId], references: [id], onDelete: Cascade)
+
+  @@index([quizId])
+  @@map("questions")
+}

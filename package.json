@@ -6,8 +6,12 @@
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1"
   },
-  "keywords": [],
+  "keywords": [
+    "quiz",
+    "frontend-mentor"
+  ],
   "author": "codepalacios",
-  "license": "",
-  "packageManager": "pnpm@10.17.0"
+  "private": true,
+  "license": "UNLICENSED",
+  "packageManager": "pnpm@10.20.0"
 }
