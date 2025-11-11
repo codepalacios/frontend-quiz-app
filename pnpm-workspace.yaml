@@ -1,9 +1,11 @@
 packages:
   - server
+  - client
 
 minimumReleaseAge: 1440
 
 onlyBuiltDependencies:
   - '@prisma/client'
   - '@prisma/engines'
+  - esbuild
   - prisma
