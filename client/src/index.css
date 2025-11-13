@@ -1,1 +1,52 @@
 @import "tailwindcss";
+
+/* Fonts */
+@font-face {
+  font-family: 'Rubik';
+  src: url('./assets/fonts/Rubik-VariableFont_wght.ttf') format('truetype');
+  font-weight: 300 500;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'Rubik';
+  src: url('./assets/fonts/Rubik-Italic-VariableFont_wght.ttf') format('truetype');
+  font-weight: 300;
+  font-style: italic;
+}
+
+@theme {
+  /* Colors */
+  --color-custom-grey-500: #626C7F;
+  --color-custom-grey-50: #F4F6FA;
+  --color-custom-blue-950: #2D3949;
+  --color-custom-blue-900: #313E51;
+  --color-custom-blue-850: #3B4D66;
+  --color-custom-blue-500: #306AFF;
+  --color-custom-blue-300: #ABC1E1;
+  --color-custom-blue-100: #EDF1F9;
+  --color-custom-blue-50: #EBF0FF;
+  --color-custom-green-500: #2FD887;
+  --color-custom-green-100: #E0FDEF;
+  --color-custom-purple-600: #A729F5;
+  --color-custom-purple-100: #F6E7FF;
+  --color-custom-orange-400: #FF7E35;
+  --color-custom-orange-50: #FFF5ED;
+  --color-custom-red-500: #EE5454;
+
+  /* Typography */
+  --font-custom: 'Rubik', sans-serif;
+
+  --font-size-custom-1: 9rem;
+  --font-size-custom-2: 5.5rem;
+  --font-size-custom-3: 4rem;
+  --font-size-custom-4: 2.5rem;
+  --font-size-custom-5: 1.75rem;
+
+  --line-height-custom-1: 150%;
+  --line-height-custom-2: 120%;
+
+  /* Spacing */
+  --spacing-custom-1: 11.5rem;
+  --spacing-custom-2: 9rem;
+}
