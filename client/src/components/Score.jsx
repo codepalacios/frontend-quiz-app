@@ -1,0 +1,26 @@
+import Logo from "./Logo";
+
+function Score({ quizId, quizTitle, score }) {
+  return (
+    <div
+      className="flex flex-col gap-4 md:gap-10 items-center py-8 md:py-12 rounded-xl md:rounded-3xl
+     dark:bg-custom-blue-850 shadow-quiz"
+    >
+      <Logo quizId={4} quizTitle="Accessibility" />
+      <div
+        className="flex flex-col gap-4 items-center leading-none md:leading-normal font-medium 
+        dark:font-normal text-lg md:text-2xl text-custom-grey-500 dark:text-custom-blue-300"
+      >
+        <span
+          className="block text-[5.5rem] md:text-[9rem] md:leading-none dark:font-medium 
+        text-custom-blue-900 dark:text-white"
+        >
+          {score}
+        </span>
+        out of 10
+      </div>
+    </div>
+  );
+}
+
+export default Score;

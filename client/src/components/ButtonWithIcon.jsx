@@ -1,0 +1,25 @@
+import logoMap from "./../config/logoMap";
+
+function ButtonWithIcon({ quizId, quizTitle }) {
+  return (
+    <button
+      className="flex gap-4 md:gap-8 items-center p-4 xl:p-6 w-full rounded-xl md:rounded-3xl 
+      bg-white dark:bg-custom-blue-850 font-medium text-lg md:text-[1.75rem] leading-none 
+      text-custom-blue-900 dark:text-white shadow-quiz"
+    >
+      <figure
+        className={`flex justify-center items-center w-10 md:w-14 h-10 md:h-14 
+          rounded-md md:rounded-xl xl:rounded-lg ${logoMap[quizId].bgClass}`}
+      >
+        <img
+          src={logoMap[quizId].icon}
+          alt={quizTitle}
+          className="w-7 md:w-10 h-7 md:h-10"
+        />
+      </figure>
+      {quizTitle}
+    </button>
+  );
+}
+
+export default ButtonWithIcon;

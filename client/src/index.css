@@ -2,40 +2,41 @@
 
 /* Fonts */
 @font-face {
-  font-family: 'Rubik';
-  src: url('./assets/fonts/Rubik-VariableFont_wght.ttf') format('truetype');
+  font-family: "Rubik";
+  src: url("./assets/fonts/Rubik-VariableFont_wght.ttf") format("truetype");
   font-weight: 300 500;
   font-style: normal;
 }
 
 @font-face {
-  font-family: 'Rubik';
-  src: url('./assets/fonts/Rubik-Italic-VariableFont_wght.ttf') format('truetype');
+  font-family: "Rubik";
+  src: url("./assets/fonts/Rubik-Italic-VariableFont_wght.ttf")
+    format("truetype");
   font-weight: 300;
   font-style: italic;
 }
 
 @theme {
   /* Colors */
-  --color-custom-grey-500: #626C7F;
-  --color-custom-grey-50: #F4F6FA;
-  --color-custom-blue-950: #2D3949;
-  --color-custom-blue-900: #313E51;
-  --color-custom-blue-850: #3B4D66;
-  --color-custom-blue-500: #306AFF;
-  --color-custom-blue-300: #ABC1E1;
-  --color-custom-blue-100: #EDF1F9;
-  --color-custom-blue-50: #EBF0FF;
-  --color-custom-green-500: #2FD887;
-  --color-custom-green-100: #E0FDEF;
-  --color-custom-purple-600: #A729F5;
-  --color-custom-purple-100: #F6E7FF;
-  --color-custom-orange-400: #FF7E35;
-  --color-custom-orange-50: #FFF5ED;
-  --color-custom-red-500: #EE5454;
+  --color-custom-grey-500: #626c7f;
+  --color-custom-grey-50: #f4f6fa;
+  --color-custom-blue-950: #2d3949;
+  --color-custom-blue-900: #313e51;
+  --color-custom-blue-850: #3b4d66;
+  --color-custom-blue-500: #306aff;
+  --color-custom-blue-300: #abc1e1;
+  --color-custom-blue-100: #edf1f9;
+  --color-custom-blue-50: #ebf0ff;
+  --color-custom-green-500: #2fd887;
+  --color-custom-green-100: #e0fdef;
+  --color-custom-purple-600: #a729f5;
+  --color-custom-purple-100: #f6e7ff;
+  --color-custom-orange-400: #ff7e35;
+  --color-custom-orange-50: #fff5ed;
+  --color-custom-red-500: #ee5454;
 
   /* Typography */
-  --font-custom: 'Rubik', sans-serif;
+  --font-custom: "Rubik", sans-serif;
 
   --font-size-custom-1: 9rem;
   --font-size-custom-2: 5.5rem;
@@ -43,10 +44,12 @@
   --font-size-custom-4: 2.5rem;
   --font-size-custom-5: 1.75rem;
 
-  --line-height-custom-1: 150%;
-  --line-height-custom-2: 120%;
+  --line-height-custom-1: 120%;
 
   /* Spacing */
   --spacing-custom-1: 11.5rem;
   --spacing-custom-2: 9rem;
+
+  /* Shadow */
+  --shadow-quiz: 0px 16px 40px rgba(143, 160, 193, 0.14);
 }
