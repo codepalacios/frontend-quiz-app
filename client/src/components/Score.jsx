@@ -1,12 +1,12 @@
 import Logo from "./Logo";
 
-function Score({ quizId, quizTitle, score }) {
+function Score({ quizId, quizTitle, score, totalQuestions }) {
   return (
     <div
       className="flex flex-col gap-4 md:gap-10 items-center py-8 md:py-12 rounded-xl md:rounded-3xl
      dark:bg-custom-blue-850 shadow-quiz"
     >
-      <Logo quizId={4} quizTitle="Accessibility" />
+      <Logo quizId={quizId} quizTitle={quizTitle} />
       <div
         className="flex flex-col gap-4 items-center leading-none md:leading-normal font-medium 
         dark:font-normal text-lg md:text-2xl text-custom-grey-500 dark:text-custom-blue-300"
@@ -17,7 +17,7 @@ function Score({ quizId, quizTitle, score }) {
         >
           {score}
         </span>
-        out of 10
+        out of {totalQuestions}
       </div>
     </div>
   );

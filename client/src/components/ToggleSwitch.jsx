@@ -1,10 +1,11 @@
-import { useState } from "react";
+import { useTheme } from "../context/ThemeContext";
 
 function ToggleSwitch() {
-  const [isToggled, setIsToggled] = useState(false);
+  const { theme, toggleTheme } = useTheme();
+  const isDark = theme === "dark";
 
   const handleToggle = () => {
-    setIsToggled(!isToggled);
+    toggleTheme();
   };
 
   return (
@@ -15,7 +16,7 @@ function ToggleSwitch() {
       <span
         className={`
             absolute top-1 left-1 w-3 md:w-5 h-3 md:h-5 bg-white rounded-full transition-transform
-            ${isToggled ? "translate-x-3 md:translate-x-5" : "translate-x-0"}
+            ${isDark ? "translate-x-3 md:translate-x-5" : "translate-x-0"}
           `}
       ></span>
     </button>

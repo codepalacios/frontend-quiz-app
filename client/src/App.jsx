@@ -5,6 +5,7 @@ import Layout from "./components/Layout";
 import Home from "./pages/Home";
 import Quiz from "./pages/Quiz";
 import Results from "./pages/Results";
+import NotFound from "./pages/NotFound";
 
 function App() {
   return (
@@ -16,6 +17,7 @@ function App() {
               <Route path="/" element={<Home />} />
               <Route path="/quiz/:id" element={<Quiz />} />
               <Route path="/results" element={<Results />} />
+              <Route path="*" element={<NotFound />} />
             </Routes>
           </Layout>
         </QuizProvider>
