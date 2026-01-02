@@ -1,18 +1,18 @@
+import { useEffect } from "react";
 import { Link } from "react-router-dom";
 import { useQuiz } from "./../context/QuizContext";
 import ButtonWithIcon from "../components/ButtonWithIcon";
 import ErrorHandler from "./../components/ErrorHandler";
-import { useEffect } from "react";
 
 function Home() {
-  const { quizzes, loadingQuizzes, errorQuizzes, resetQuiz } = useQuiz();
+  const { quizzes, isLoadingQuizzes, errorQuizzes, resetQuiz } = useQuiz();
 
   useEffect(() => {
     resetQuiz(); // defensive restart
   }, []);
 
-  if (loadingQuizzes) return <p>Loading...</p>;
-  if (errorQuizzes) return <ErrorHandler type="quizzes"/>;
+  if (isLoadingQuizzes) return <p>Loading...</p>;
+  if (errorQuizzes) return <ErrorHandler type="quizzes" />;
 
   return (
     <>

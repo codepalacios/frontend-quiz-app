@@ -3,7 +3,7 @@ import { createContext, useContext, useEffect, useState } from "react";
 const ThemeContext = createContext();
 
 const getInitialTheme = () => {
-  // Validando si esta en entorno de navegador
+  // Checking if it is in a browser environment
   if (typeof window === "undefined") return "light";
 
   try {
@@ -18,10 +18,6 @@ const getInitialTheme = () => {
 export const ThemeProvider = ({ children }) => {
   const [theme, setTheme] = useState(getInitialTheme);
 
-  const toggleTheme = () => {
-    setTheme((prev) => (prev === "light" ? "dark" : "light"));
-  };
-
   useEffect(() => {
     const root = window.document.documentElement;
     root.classList.remove("light", "dark");
@@ -33,6 +29,10 @@ export const ThemeProvider = ({ children }) => {
       // localStorage unavailable (incognito mode, locked, etc.)
     }
   }, [theme]);
+
+  const toggleTheme = () => {
+    setTheme((prev) => (prev === "light" ? "dark" : "light"));
+  };
 
   const value = {
     theme,

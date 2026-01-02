@@ -8,13 +8,15 @@ import ErrorHandler from "../components/ErrorHandler";
 
 function Quiz() {
   const { id } = useParams();
-  const { quiz, loadingQuiz, loadQuiz, errorQuiz } = useQuiz();
+  const navigate = useNavigate();
+
+  const { quiz, isLoadingQuiz, loadQuiz, errorQuiz } = useQuiz();
+
   const [currentIndex, setCurrentIndex] = useState(0);
   const [selected, setSelected] = useState(null);
-  const [scored, setScored] = useState(0);
-  const [isSubmit, setIsSubmit] = useState(false);
+  const [score, setScore] = useState(0);
+  const [hasSubmitted, setHasSubmitted] = useState(false);
   const [isLastQuestion, setIsLastQuestion] = useState(false);
-  const navigate = useNavigate();
 
   useEffect(() => {
     loadQuiz(id);
@@ -22,21 +24,23 @@ function Quiz() {
 
   const handleSubmit = (e) => {
     e.preventDefault();
+
     if (selected === currentQuestion.answer) {
-      setScored((prev) => prev + 1);
+      setScore((prev) => prev + 1);
     }
-    setIsSubmit(true);
+
+    setHasSubmitted(true);
     setIsLastQuestion(currentIndex === quiz.questions.length - 1);
   };
 
-  const nextQuestion = () => {
+  const handleNextQuestion = () => {
     if (isLastQuestion) {
       const totalQuestions = quiz.questions.length;
       navigate("/results", {
         state: {
           quizId: quiz.id,
           quizTitle: quiz.title,
-          scored,
+          score,
           totalQuestions,
         },
         replace: true,
@@ -46,11 +50,10 @@ function Quiz() {
 
     setCurrentIndex((prev) => prev + 1);
     setSelected(null);
-    setIsSubmit(false);
+    setHasSubmitted(false);
   };
 
-  // Guard clause antes de cualquier dato ya por usar que no se sabe si ya esta por el render listo
-  if (loadingQuiz) return <p>Loading...</p>;
+  if (isLoadingQuiz) return <p>Loading...</p>;
   if (errorQuiz) {
     if (errorQuiz === "Invalid quiz") {
       return (
@@ -62,6 +65,7 @@ function Quiz() {
         </>
       );
     }
+
     return <ErrorHandler type="quiz" quizId={id} />;
   }
 
@@ -78,7 +82,6 @@ function Quiz() {
         <ProgressBar value={currentIndex * 10} />
       </section>
       <section>
-        {/* <pre>{JSON.stringify(quiz, null, 2)}</pre> */}
         <form onSubmit={handleSubmit}>
           {responseOptions.map((option, index) => (
             <ButtonOption
@@ -90,13 +93,13 @@ function Quiz() {
             />
           ))}
           <ButtonSubmit
-            type={isSubmit ? "button" : "submit"}
-            disabled={selected}
-            onClick={isSubmit ? nextQuestion : undefined}
+            type={hasSubmitted ? "button" : "submit"}
+            isEnabled={selected}
+            onClick={hasSubmitted ? handleNextQuestion : undefined}
             label={
               isLastQuestion
                 ? "View Results"
-                : isSubmit
+                : hasSubmitted
                 ? "Next Question"
                 : "Submit Answer"
             }

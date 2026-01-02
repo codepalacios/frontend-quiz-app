@@ -1,12 +1,13 @@
-import { useLocation, useNavigate } from "react-router-dom";
 import { useEffect } from "react";
+import { useLocation, useNavigate } from "react-router-dom";
+import { useQuiz } from "../context/QuizContext";
 import Score from "../components/Score";
 import ButtonSubmit from "../components/ButtonSubmit";
-import { useQuiz } from "../context/QuizContext";
 
 function Results() {
   const { state } = useLocation();
   const navegate = useNavigate();
+
   const { resetQuiz } = useQuiz();
 
   useEffect(() => {
@@ -15,14 +16,15 @@ function Results() {
     }
   }, [state, navegate]);
 
-  if (!state) return null;
-
-  const { quizId, quizTitle, scored, totalQuestions } = state;
-
   const handlePlayAgain = () => {
     resetQuiz();
     navegate("/", { replace: true });
   };
+
+  // Prevent render while redirecting if accessed without navigation state
+  if (!state) return null;
+
+  const { quizId, quizTitle, score, totalQuestions } = state;
 
   return (
     <>
@@ -35,12 +37,12 @@ function Results() {
         <Score
           quizId={quizId}
           quizTitle={quizTitle}
-          score={scored}
+          score={score}
           totalQuestions={totalQuestions}
         />
         <ButtonSubmit
           type="button"
-          disabled={true}
+          isEnabled={true}
           onClick={handlePlayAgain}
           label="Play Again"
         />
@@ -50,4 +52,3 @@ function Results() {
 }
 
 export default Results;
-

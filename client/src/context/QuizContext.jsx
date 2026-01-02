@@ -5,21 +5,11 @@ const QuizContext = createContext();
 
 export const QuizProvider = ({ children }) => {
   const [quizzes, setQuizzes] = useState(null);
-  const [quiz, setQuiz] = useState(null);
-  const [loadingQuizzes, setLoadingQuizzes] = useState(true);
-  const [loadingQuiz, setLoadingQuiz] = useState(true);
+  const [isLoadingQuizzes, setIsLoadingQuizzes] = useState(true);
   const [errorQuizzes, setErrorQuizzes] = useState(null);
+  const [quiz, setQuiz] = useState(null);
+  const [isLoadingQuiz, setIsLoadingQuiz] = useState(true);
   const [errorQuiz, setErrorQuiz] = useState(null);
-
-  const resetQuiz = () => {
-    setQuizzes(null);
-    setQuiz(null);
-    setLoadingQuizzes(true);
-    setLoadingQuiz(true);
-    setErrorQuizzes(null);
-    setErrorQuiz(null);
-    loadQuizzes();
-  }
 
   useEffect(() => {
     loadQuizzes();
@@ -28,13 +18,13 @@ export const QuizProvider = ({ children }) => {
   const loadQuizzes = async () => {
     try {
       setErrorQuizzes(null);
-      setLoadingQuizzes(true);
+      setIsLoadingQuizzes(true);
       const data = await getQuizzes();
       setQuizzes(data);
     } catch (error) {
       setErrorQuizzes(error.message);
     } finally {
-      setLoadingQuizzes(false);
+      setIsLoadingQuizzes(false);
     }
   };
 
@@ -42,25 +32,36 @@ export const QuizProvider = ({ children }) => {
     setQuiz(null);
     try {
       setErrorQuiz(null);
-      setLoadingQuiz(true);
+      setIsLoadingQuiz(true);
       const data = await getQuiz(quizId);
       setQuiz(data);
     } catch (error) {
       setErrorQuiz(error.message);
     } finally {
-      setLoadingQuiz(false);
+      setIsLoadingQuiz(false);
     }
+  };
+
+  const resetQuiz = () => {
+    // Resets quiz state and reloads quizzes to ensure Home has data
+    setQuizzes(null);
+    setIsLoadingQuizzes(true);
+    setErrorQuizzes(null);
+    setQuiz(null);
+    setIsLoadingQuiz(true);
+    setErrorQuiz(null);
+    loadQuizzes();
   };
 
   const value = {
     quizzes,
-    quiz,
-    loadQuizzes,
-    loadQuiz,
-    loadingQuizzes,
-    loadingQuiz,
+    isLoadingQuizzes,
     errorQuizzes,
+    loadQuizzes,
+    quiz,
+    isLoadingQuiz,
     errorQuiz,
+    loadQuiz,
     resetQuiz,
   };
 

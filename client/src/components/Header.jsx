@@ -4,8 +4,8 @@ import Logo from "./Logo";
 import ThemeButton from "./ThemeButton";
 
 function Header() {
-  const isQuiz = useMatch("/quiz/:id");
-  const isResults = useMatch("/results");
+  const isQuizRoute = useMatch("/quiz/:id");
+  const isResultsRoute = useMatch("/results");
 
   const { id } = useParams();
   const { state } = useLocation();
@@ -17,7 +17,7 @@ function Header() {
   const activeQuiz =
     quiz || quizzes?.find((q) => String(q.id) === String(quizId));
 
-  const shouldShowLogo = isQuiz || isResults;
+  const shouldShowLogo = isQuizRoute || isResultsRoute;
 
   return (
     <header className="flex justify-between">
