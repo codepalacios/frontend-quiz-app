@@ -5,6 +5,7 @@ import ProgressBar from "./../components/ProgressBar";
 import ButtonOption from "./../components/ButtonOption";
 import ButtonSubmit from "./../components/ButtonSubmit";
 import ErrorHandler from "../components/ErrorHandler";
+import WrongAnswerNotification from "./../components/WrongAnswerNotification";
 
 function Quiz() {
   const { id } = useParams();
@@ -17,13 +18,42 @@ function Quiz() {
   const [score, setScore] = useState(0);
   const [hasSubmitted, setHasSubmitted] = useState(false);
   const [isLastQuestion, setIsLastQuestion] = useState(false);
+  const [isAnswerMissing, setIsAnswerMissing] = useState(false);
 
   useEffect(() => {
     loadQuiz(id);
   }, [id]);
 
-  const handleSubmit = (e) => {
+  const handleFormSubmit = (e) => {
     e.preventDefault();
+
+    // Second submit step: go to next question or results
+    if (hasSubmitted) {
+      if (isLastQuestion) {
+        const totalQuestions = quiz.questions.length;
+        navigate("/results", {
+          state: {
+            quizId: quiz.id,
+            quizTitle: quiz.title,
+            score,
+            totalQuestions,
+          },
+          replace: true,
+        });
+        return;
+      }
+
+      setCurrentIndex((prev) => prev + 1);
+      setSelected(null);
+      setHasSubmitted(false);
+      return;
+    }
+
+    // First submit step: validate answer selection
+    if (!selected) {
+      setIsAnswerMissing(true);
+      return;
+    }
 
     if (selected === currentQuestion.answer) {
       setScore((prev) => prev + 1);
@@ -31,26 +61,6 @@ function Quiz() {
 
     setHasSubmitted(true);
     setIsLastQuestion(currentIndex === quiz.questions.length - 1);
-  };
-
-  const handleNextQuestion = () => {
-    if (isLastQuestion) {
-      const totalQuestions = quiz.questions.length;
-      navigate("/results", {
-        state: {
-          quizId: quiz.id,
-          quizTitle: quiz.title,
-          score,
-          totalQuestions,
-        },
-        replace: true,
-      });
-      return;
-    }
-
-    setCurrentIndex((prev) => prev + 1);
-    setSelected(null);
-    setHasSubmitted(false);
   };
 
   if (isLoadingQuiz) return <p>Loading...</p>;
@@ -82,20 +92,22 @@ function Quiz() {
         <ProgressBar value={currentIndex * 10} />
       </section>
       <section>
-        <form onSubmit={handleSubmit}>
+        <form onSubmit={handleFormSubmit}>
           {responseOptions.map((option, index) => (
             <ButtonOption
               key={index}
               optionId={String.fromCharCode(65 + index)}
               option={option}
               checked={selected === option}
-              onChange={() => setSelected(option)}
+              onChange={() => {
+                setSelected(option);
+                setIsAnswerMissing(false);
+              }}
+              hasSubmitted={hasSubmitted}
             />
           ))}
           <ButtonSubmit
-            type={hasSubmitted ? "button" : "submit"}
-            isEnabled={selected}
-            onClick={hasSubmitted ? handleNextQuestion : undefined}
+            isEnabled={Boolean(selected)}
             label={
               isLastQuestion
                 ? "View Results"
@@ -105,6 +117,7 @@ function Quiz() {
             }
           />
         </form>
+        {isAnswerMissing && <WrongAnswerNotification />}
       </section>
     </>
   );
