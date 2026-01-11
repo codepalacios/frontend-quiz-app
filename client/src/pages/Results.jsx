@@ -28,12 +28,12 @@ function Results() {
 
   return (
     <>
-      <section>
-        <p>
-          Quiz completed <span>You scored...</span>
+      <section className="text-[2.5rem] leading-none wrap-break-word">
+        <p className="flex flex-col gap-2">
+          <span className="font-light">Quiz completed</span> You scored...
         </p>
       </section>
-      <section>
+      <section className="flex flex-col gap-4">
         <Score
           quizId={quizId}
           quizTitle={quizTitle}

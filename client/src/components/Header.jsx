@@ -20,11 +20,13 @@ function Header() {
   const shouldShowLogo = isQuizRoute || isResultsRoute;
 
   return (
-    <header className="flex justify-between">
+    <header className="flex gap-1 items-center flex-wrap py-4 px-6">
       {shouldShowLogo && activeQuiz && (
         <Logo quizId={activeQuiz.id} quizTitle={activeQuiz.title} />
       )}
-      <ThemeButton />
+      <div className="flex ml-auto">
+        <ThemeButton />
+      </div>
     </header>
   );
 }

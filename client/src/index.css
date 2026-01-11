@@ -32,6 +32,7 @@
   --color-custom-green-500: #2fd887;
   --color-custom-green-100: #e0fdef;
   --color-custom-purple-600: #a729f5;
+  --color-custom-purple-300: #d394fa;
   --color-custom-purple-100: #f6e7ff;
   --color-custom-orange-400: #ff7e35;
   --color-custom-orange-50: #fff5ed;
@@ -46,12 +47,44 @@
   --font-size-custom-4: 2.5rem;
   --font-size-custom-5: 1.75rem;
 
-  --line-height-custom-1: 120%;
-
   /* Spacing */
   --spacing-custom-1: 11.5rem;
   --spacing-custom-2: 9rem;
 
-  /* Shadow */
+  /* Shadows */
   --shadow-quiz: 0px 16px 40px rgba(143, 160, 193, 0.14);
+  --shadow-quiz-dark: 0px 16px 40px rgba(49, 62, 81, 0.14);
+}
+
+@layer base {
+  :root {
+    --background-mobile: url("/assets/images/pattern-background-mobile-light.svg");
+    --background-tablet: url("/assets/images/pattern-background-tablet-light.svg");
+    --background-desktop: url("/assets/images/pattern-background-desktop-light.svg");
+  }
+
+  .dark {
+    --background-mobile: url("/assets/images/pattern-background-mobile-dark.svg");
+    --background-tablet: url("/assets/images/pattern-background-tablet-dark.svg");
+    --background-desktop: url("/assets/images/pattern-background-desktop-dark.svg");
+  }
+}
+
+@layer utilities {
+  .bg-quiz {
+    background-image: var(--background-mobile);
+    background-repeat: no-repeat;
+  }
+
+  @media (min-width: 768px) {
+    .bg-quiz {
+      background-image: var(--background-tablet);
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .bg-quiz {
+      background-image: var(--background-desktop);
+    }
+  }
 }

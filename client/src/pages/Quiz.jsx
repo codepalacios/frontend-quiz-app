@@ -16,6 +16,7 @@ function Quiz() {
   const [currentIndex, setCurrentIndex] = useState(0);
   const [selected, setSelected] = useState(null);
   const [score, setScore] = useState(0);
+  const [progress, setProgress] = useState(0);
   const [hasSubmitted, setHasSubmitted] = useState(false);
   const [isLastQuestion, setIsLastQuestion] = useState(false);
   const [isAnswerMissing, setIsAnswerMissing] = useState(false);
@@ -60,18 +61,26 @@ function Quiz() {
     }
 
     setHasSubmitted(true);
+    setProgress((prev) => prev + 10);
     setIsLastQuestion(currentIndex === quiz.questions.length - 1);
   };
 
-  if (isLoadingQuiz) return <p>Loading...</p>;
+  if (isLoadingQuiz)
+    return <p className="text-center animate-pulse">Loading quiz...</p>;
   if (errorQuiz) {
     if (errorQuiz === "Invalid quiz") {
       return (
         <>
-          <p>This quiz does not exist.</p>
-          <button onClick={() => navigate("/", { replace: true })}>
-            Back to Home
-          </button>
+          <section className="flex flex-col gap-4 items-center">
+            <p className="text-xl leading-none">This quiz does not exist.</p>
+            <button
+              onClick={() => navigate("/", { replace: true })}
+              className="w-full max-w-[20.4375rem] h-14 md:h-23 rounded-xl md:rounded-3xl bg-custom-purple-600 text-lg 
+              md:text-[1.75rem] leading-none text-white shadow-quiz dark:shadow-quiz-dark hover:cursor-pointer"
+            >
+              Back to Home
+            </button>
+          </section>
         </>
       );
     }
@@ -84,28 +93,35 @@ function Quiz() {
 
   return (
     <>
-      <section>
-        <p>
-          Question {currentIndex + 1} of {quiz.questions.length}
-        </p>
-        <p>{currentQuestion.question}</p>
-        <ProgressBar value={currentIndex * 10} />
+      <section className="flex flex-col gap-6 text-xl leading-[120%]">
+        <div className="flex flex-col gap-4">
+          <p className="italic text-sm leading-normal text-custom-grey-500 dark:text-custom-blue-300">
+            Question {currentIndex + 1} of {quiz.questions.length}
+          </p>
+          <p>{currentQuestion.question}</p>
+        </div>
+        <ProgressBar value={progress} />
       </section>
-      <section>
-        <form onSubmit={handleFormSubmit}>
-          {responseOptions.map((option, index) => (
-            <ButtonOption
-              key={index}
-              optionId={String.fromCharCode(65 + index)}
-              option={option}
-              checked={selected === option}
-              onChange={() => {
-                setSelected(option);
-                setIsAnswerMissing(false);
-              }}
-              hasSubmitted={hasSubmitted}
-            />
-          ))}
+      <section className="flex flex-col gap-4">
+        <form onSubmit={handleFormSubmit} className="flex flex-col gap-4">
+          {responseOptions.map((option, index) => {
+            const checked = selected === option;
+            const isCorrectOption = option === currentQuestion.answer;
+            return (
+              <ButtonOption
+                key={index}
+                optionId={String.fromCharCode(65 + index)}
+                option={option}
+                checked={checked}
+                isCorrect={isCorrectOption}
+                onChange={() => {
+                  setSelected(option);
+                  setIsAnswerMissing(false);
+                }}
+                hasSubmitted={hasSubmitted}
+              />
+            );
+          })}
           <ButtonSubmit
             isEnabled={Boolean(selected)}
             label={

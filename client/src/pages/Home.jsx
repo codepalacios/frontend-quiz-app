@@ -11,18 +11,21 @@ function Home() {
     resetQuiz(); // defensive restart
   }, []);
 
-  if (isLoadingQuizzes) return <p>Loading...</p>;
+  if (isLoadingQuizzes)
+    return <p className="text-center animate-pulse">Loading quizzes...</p>;
   if (errorQuizzes) return <ErrorHandler type="quizzes" />;
 
   return (
     <>
-      <section>
-        <h1>
-          Welcome to the <span>Frontend Quiz!</span>
+      <section className="flex flex-col gap-4 text-[2.5rem] leading-none">
+        <h1 className="flex flex-col gap-2 break-words">
+          <span className="font-light">Welcome to the</span> Frontend Quiz!
         </h1>
-        <p>Pick a subject to get started.</p>
+        <p className="italic text-sm leading-normal text-custom-grey-500 dark:text-custom-blue-300">
+          Pick a subject to get started.
+        </p>
       </section>
-      <section>
+      <section className="flex flex-col gap-4">
         {quizzes?.map((quiz) => (
           <ButtonWithIcon
             key={quiz.id}

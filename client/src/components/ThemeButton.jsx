@@ -6,7 +6,7 @@ function ThemeButton() {
   const { theme } = useTheme();
 
   return (
-    <div className="flex gap-2 md:gap-4 max-w-20 md:max-w-32 items-center">
+    <div className="flex gap-2 md:gap-4 max-w-20 md:max-w-32 h-10 items-center">
       <img
         src={
           theme === "light"
