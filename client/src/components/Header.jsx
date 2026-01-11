@@ -20,7 +20,7 @@ function Header() {
   const shouldShowLogo = isQuizRoute || isResultsRoute;
 
   return (
-    <header className="flex gap-1 items-center flex-wrap py-4 px-6">
+    <header className="flex gap-1 items-center flex-wrap py-4 md:pt-10 px-6 md:px-16 md:pb-0">
       {shouldShowLogo && activeQuiz && (
         <Logo quizId={activeQuiz.id} quizTitle={activeQuiz.title} />
       )}

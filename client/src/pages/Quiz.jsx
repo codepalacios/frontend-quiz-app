@@ -66,16 +66,16 @@ function Quiz() {
   };
 
   if (isLoadingQuiz)
-    return <p className="text-center animate-pulse">Loading quiz...</p>;
+    return <p className="text-center text-lg md:text-[1.75rem] animate-pulse">Loading quiz...</p>;
   if (errorQuiz) {
     if (errorQuiz === "Invalid quiz") {
       return (
         <>
-          <section className="flex flex-col gap-4 items-center">
-            <p className="text-xl leading-none">This quiz does not exist.</p>
+          <section className="flex flex-col gap-4 md:gap-8 items-center">
+            <p className="text-lg md:text-[1.75rem] leading-none">This quiz does not exist.</p>
             <button
               onClick={() => navigate("/", { replace: true })}
-              className="w-full max-w-[20.4375rem] h-14 md:h-23 rounded-xl md:rounded-3xl bg-custom-purple-600 text-lg 
+              className="w-full max-w-81.75 md:max-w-121 h-14 md:h-23 rounded-xl md:rounded-3xl bg-custom-purple-600 text-lg 
               md:text-[1.75rem] leading-none text-white shadow-quiz dark:shadow-quiz-dark hover:cursor-pointer"
             >
               Back to Home
@@ -93,17 +93,17 @@ function Quiz() {
 
   return (
     <>
-      <section className="flex flex-col gap-6 text-xl leading-[120%]">
-        <div className="flex flex-col gap-4">
-          <p className="italic text-sm leading-normal text-custom-grey-500 dark:text-custom-blue-300">
+      <section className="flex flex-col gap-6 md:gap-10 md:mt-4 text-xl md:text-4xl leading-[120%]">
+        <div className="flex flex-col gap-4 md:gap-6">
+          <p className="italic text-sm md:text-xl leading-normal text-custom-grey-500 dark:text-custom-blue-300">
             Question {currentIndex + 1} of {quiz.questions.length}
           </p>
           <p>{currentQuestion.question}</p>
         </div>
         <ProgressBar value={progress} />
       </section>
-      <section className="flex flex-col gap-4">
-        <form onSubmit={handleFormSubmit} className="flex flex-col gap-4">
+      <section className="flex flex-col gap-4 md:gap-8">
+        <form onSubmit={handleFormSubmit} className="flex flex-col gap-4 md:gap-6">
           {responseOptions.map((option, index) => {
             const checked = selected === option;
             const isCorrectOption = option === currentQuestion.answer;

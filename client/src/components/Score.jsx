@@ -3,7 +3,7 @@ import Logo from "./Logo";
 function Score({ quizId, quizTitle, score, totalQuestions }) {
   return (
     <div
-      className="flex flex-col gap-4 md:gap-10 items-center px-4 py-8 md:py-12 rounded-xl md:rounded-3xl bg-white
+      className="flex flex-col gap-4 md:gap-10 items-center px-4 md:px-6 py-8 md:py-12 rounded-xl md:rounded-3xl bg-white
       dark:bg-custom-blue-850 shadow-quiz dark:shadow-quiz-dark"
     >
       <Logo quizId={quizId} quizTitle={quizTitle} />
