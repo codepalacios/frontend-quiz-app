@@ -28,12 +28,12 @@ function Results() {
 
   return (
     <>
-      <section className="md:mt-4 text-[2.5rem] md:text-[4rem] leading-none wrap-break-word">
+      <section className="md:mt-4 xl:mt-0 text-[2.5rem] md:text-[4rem] leading-none wrap-break-word">
         <p className="flex flex-col gap-2">
           <span className="font-light">Quiz completed</span> You scored...
         </p>
       </section>
-      <section className="flex flex-col gap-4 md:mt-6">
+      <section className="flex flex-col gap-4 xl:w-full xl:max-w-141 md:mt-6 xl:mt-0">
         <Score
           quizId={quizId}
           quizTitle={quizTitle}

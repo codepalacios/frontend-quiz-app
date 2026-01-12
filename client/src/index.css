@@ -85,6 +85,7 @@
   @media (min-width: 1280px) {
     .bg-quiz {
       background-image: var(--background-desktop);
+      background-size: cover;
     }
   }
 }
