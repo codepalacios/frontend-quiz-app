@@ -17,8 +17,8 @@ function NotFound() {
           to="/"
           onClick={resetQuiz}
           className="flex justify-center items-center w-full max-w-81.75 md:max-w-121 xl:min-w-146 h-14 
-          md:h-23 rounded-xl md:rounded-3xl bg-custom-purple-600 text-lg md:text-[1.75rem] leading-none 
-          text-white shadow-quiz dark:shadow-quiz-dark hover:cursor-pointer"
+            md:h-23 rounded-xl md:rounded-3xl bg-custom-purple-600 text-lg md:text-[1.75rem] 
+            leading-none text-white shadow-quiz dark:shadow-quiz-dark hover:cursor-pointer"
         >
           Go back home
         </Link>

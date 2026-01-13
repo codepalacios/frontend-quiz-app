@@ -4,8 +4,8 @@ function Logo({ quizId, quizTitle }) {
   return (
     <div className="flex flex-wrap gap-4 md:gap-6 max-w-41.75 md:max-w-63.25 items-center">
       <figure
-        className={`flex justify-center items-center w-10 md:w-14 h-10 md:h-14 rounded-sm md:rounded-lg 
-          ${LOGO_MAP_BY_ID[quizId].bgClass}`}
+        className={`flex justify-center items-center w-10 md:w-14 h-10 md:h-14 
+          rounded-sm md:rounded-lg ${LOGO_MAP_BY_ID[quizId].bgClass}`}
       >
         <img
           src={LOGO_MAP_BY_ID[quizId].icon}

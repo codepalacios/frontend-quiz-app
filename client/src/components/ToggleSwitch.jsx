@@ -15,9 +15,9 @@ function ToggleSwitch() {
     >
       <span
         className={`
-            absolute top-1 left-1 w-3 md:w-5 h-3 md:h-5 bg-white rounded-full transition-transform
-            ${isDark ? "translate-x-3 md:translate-x-5" : "translate-x-0"}
-          `}
+          absolute top-1 left-1 w-3 md:w-5 h-3 md:h-5 bg-white rounded-full transition-transform
+          ${isDark ? "translate-x-3 md:translate-x-5" : "translate-x-0"}
+        `}
       ></span>
     </button>
   );

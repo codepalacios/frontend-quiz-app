@@ -31,8 +31,9 @@ function ButtonOption({
       />
       <label
         htmlFor={optionId}
-        className={`flex gap-4 flex-wrap md:gap-8 items-center p-4 xl:p-6 rounded-xl md:rounded-3xl bg-white dark:bg-custom-blue-850 
-          text-lg md:text-[1.75rem] leading-none shadow-quiz dark:shadow-quiz-dark peer-focus-visible:ring-3 peer-checked:ring-3 
+        className={`flex gap-4 flex-wrap md:gap-8 items-center p-4 xl:p-6 rounded-xl md:rounded-3xl bg-white 
+          dark:bg-custom-blue-850 text-lg md:text-[1.75rem] leading-none shadow-quiz dark:shadow-quiz-dark 
+          peer-focus-visible:ring-3 peer-checked:ring-3 
           ${
             !hasSubmitted &&
             "peer-checked:ring-custom-purple-600 hover:cursor-pointer"
@@ -43,11 +44,11 @@ function ButtonOption({
       >
         <div
           className={`flex justify-center items-center min-w-10 md:min-w-14 h-10 md:h-14 rounded-md 
-              md:rounded-xl xl:rounded-lg bg-custom-grey-50 text-custom-grey-500 peer
-              ${!hasSubmitted && checked && "bg-custom-purple-600 text-white"}  
-              ${isCorrectSelection && "bg-custom-green-500! text-white"}
-              ${isWrongSelection && "bg-custom-red-500 text-white"}
-            `}
+            md:rounded-xl xl:rounded-lg bg-custom-grey-50 text-custom-grey-500 peer
+            ${!hasSubmitted && checked && "bg-custom-purple-600 text-white"}  
+            ${isCorrectSelection && "bg-custom-green-500! text-white"}
+            ${isWrongSelection && "bg-custom-red-500 text-white"}
+          `}
         >
           {optionId}
         </div>

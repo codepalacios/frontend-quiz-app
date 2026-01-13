@@ -8,8 +8,9 @@ function ButtonWithIcon({
 }) {
   return (
     <Component
-      className="flex gap-4 md:gap-8 items-center flex-wrap p-4 xl:p-6 w-full rounded-xl md:rounded-3xl bg-white 
-      dark:bg-custom-blue-850 text-lg md:text-[1.75rem] leading-none shadow-quiz dark:shadow-quiz-dark"
+      className="flex gap-4 md:gap-8 items-center flex-wrap p-4 xl:p-6 w-full rounded-xl 
+      md:rounded-3xl bg-white dark:bg-custom-blue-850 text-lg md:text-[1.75rem] 
+      leading-none shadow-quiz dark:shadow-quiz-dark"
       {...rest}
     >
       <figure

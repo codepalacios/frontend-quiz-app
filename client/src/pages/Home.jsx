@@ -11,8 +11,14 @@ function Home() {
     resetQuiz(); // defensive restart
   }, []);
 
-  if (isLoadingQuizzes)
-    return <p className="xl:mx-auto text-center text-lg md:text-[1.75rem] animate-pulse">Loading quizzes...</p>;
+  if (isLoadingQuizzes) {
+    return (
+      <p className="xl:mx-auto text-center text-lg md:text-[1.75rem] animate-pulse">
+        Loading quizzes...
+      </p>
+    );
+  }
+
   if (errorQuizzes) return <ErrorHandler type="quizzes" />;
 
   return (
