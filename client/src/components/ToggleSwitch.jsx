@@ -12,6 +12,7 @@ function ToggleSwitch() {
     <button
       onClick={handleToggle}
       className="relative w-8 md:w-12 h-5 md:h-7 bg-custom-purple-600 rounded-full hover:cursor-pointer"
+      aria-label="Toggle dark mode"
     >
       <span
         className={`
