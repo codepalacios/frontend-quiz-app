@@ -1,13 +1,5 @@
-<<<<<<< HEAD
-# Created by https://www.toptal.com/developers/gitignore/api/git,node
-# Edit at https://www.toptal.com/developers/gitignore?templates=git,node
-=======
 # Created by https://www.toptal.com/developers/gitignore/api/git,dotenv,node,windows,linux,macos,visualstudiocode
 # Edit at https://www.toptal.com/developers/gitignore?templates=git,dotenv,node,windows,linux,macos,visualstudiocode
-
-### dotenv ###
-.env
->>>>>>> dev/backend
 
 ### Git ###
 # Created by git for backups. To disable backups in Git:
@@ -24,8 +16,6 @@
 *_LOCAL_*.txt
 *_REMOTE_*.txt
 
-<<<<<<< HEAD
-=======
 ### Linux ###
 *~
 
@@ -74,7 +64,6 @@ Temporary Items
 # iCloud generated files
 *.icloud
 
->>>>>>> dev/backend
 ### Node ###
 # Logs
 logs
@@ -151,10 +140,7 @@ web_modules/
 .yarn-integrity
 
 # dotenv environment variable files
-<<<<<<< HEAD
 .env
-=======
->>>>>>> dev/backend
 .env.development.local
 .env.test.local
 .env.production.local
@@ -218,9 +204,6 @@ dist
 # SvelteKit build / generate output
 .svelte-kit
 
-<<<<<<< HEAD
-# End of https://www.toptal.com/developers/gitignore/api/git,node
-=======
 ### VisualStudioCode ###
 .vscode/*
 !.vscode/settings.json
@@ -267,4 +250,3 @@ $RECYCLE.BIN/
 *.lnk
 
 # End of https://www.toptal.com/developers/gitignore/api/git,dotenv,node,windows,linux,macos,visualstudiocode
->>>>>>> dev/backend
